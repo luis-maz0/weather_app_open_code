@@ -23,6 +23,8 @@ test("renderMenu mantiene el menú en texto plano con el conteo y la unidad", ()
   const menu = renderMenu(store);
 
   expect(menu).toContain("Clima de todas las ciudades (1)");
+  expect(menu).toContain("6. Pronóstico 7 días (ciudad default)");
+  expect(menu).toContain("7. Pronóstico 7 días (elegir ciudad)");
   expect(menu).toContain("Ajustes (°F)");
   expect(menu).not.toMatch(/\u001b\[/);
   expect(stripAnsi(paintMenu(menu))).toBe(menu);

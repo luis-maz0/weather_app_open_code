@@ -1,7 +1,13 @@
 import { paintError, paintMenu, paintSuccess, paintTemperature } from "./colors.ts";
 import { createCityId, loadStore, saveStore } from "./store.ts";
 import type { City, StoreData, TemperatureUnit } from "./types.ts";
-import { fetchWeather, formatWeatherParts, geocodeCity } from "./weather.ts";
+import {
+  fetchForecast,
+  fetchWeather,
+  formatForecastParts,
+  formatWeatherParts,
+  geocodeCity,
+} from "./weather.ts";
 
 export function renderMenu(store: StoreData): string {
   const unitLabel = store.settings.unit === "celsius" ? "°C" : "°F";
@@ -14,6 +20,8 @@ export function renderMenu(store: StoreData): string {
     "  3. Buscar y agregar ciudad",
     "  4. Eliminar ciudad",
     "  5. Establecer ciudad default",
+    "  6. Pronóstico 7 días (ciudad default)",
+    "  7. Pronóstico 7 días (elegir ciudad)",
     `  8. Ajustes (${unitLabel})`,
     "  9. Salir",
     "════════════════════════════════════════",
@@ -48,6 +56,12 @@ export async function runCli(): Promise<void> {
         break;
       case "5":
         store = await setDefaultCity(store);
+        break;
+      case "6":
+        await showDefaultForecast(store);
+        break;
+      case "7":
+        await showForecastForCity(store);
         break;
       case "8":
         store = await toggleUnit(store);
@@ -114,6 +128,38 @@ async function showAllCities(store: StoreData): Promise<void> {
   for (const city of store.cities) {
     await printWeather(city, store.settings.unit);
   }
+}
+
+async function printForecast(city: City, unit: TemperatureUnit): Promise<void> {
+  try {
+    const forecast = await fetchForecast(city, unit);
+    const { place, unitLabel, days } = formatForecastParts(city, forecast);
+    console.log(`  ${place}`);
+    for (const day of days) {
+      const max = paintTemperature(`${day.max}${unitLabel}`);
+      const min = paintTemperature(`${day.min}${unitLabel}`);
+      console.log(`    ${day.label}: ${max} / ${min} — ${day.condition}`);
+    }
+  } catch (error) {
+    console.log(
+      `  ${paintError(`No se pudo obtener el pronóstico de ${city.name}: ${errorMessage(error)}`)}`,
+    );
+  }
+}
+
+async function showDefaultForecast(store: StoreData): Promise<void> {
+  const city = store.cities.find((item) => item.id === store.defaultCityId);
+  if (!city) {
+    console.log(`  ${paintError("No hay ciudad default. Agrega una con la opción 3.")}`);
+    return;
+  }
+  await printForecast(city, store.settings.unit);
+}
+
+async function showForecastForCity(store: StoreData): Promise<void> {
+  const picked = pickCity(store, "  Número de la ciudad para el pronóstico: ");
+  if (!picked) return;
+  await printForecast(picked, store.settings.unit);
 }
 
 async function addCity(store: StoreData): Promise<StoreData> {
