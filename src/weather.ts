@@ -1,4 +1,4 @@
-import { isFiniteNumber, isRecord } from "./guards.ts";
+import { isRecord, isFiniteNumber } from "./utils/guards";
 import type {
   City,
   DailyForecastDay,
@@ -6,7 +6,7 @@ import type {
   GeocodingResult,
   TemperatureUnit,
   Weather,
-} from "./types.ts";
+} from "./types";
 
 const GEOCODING_URL = "https://geocoding-api.open-meteo.com/v1/search";
 const FORECAST_URL = "https://api.open-meteo.com/v1/forecast";

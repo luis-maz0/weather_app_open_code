@@ -7,7 +7,7 @@
     "start": "bun index.ts",
     "typecheck": "tsc --noEmit",
     "test": "bun test",
-    "build": "bun build ./index.ts --compile --outfile weather"
+    "build": "bun run typecheck && bun test && bun build ./index.ts --compile --outfile weather"
   },
   "devDependencies": {
     "@types/bun": "latest"

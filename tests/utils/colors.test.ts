@@ -6,7 +6,7 @@ import {
   paintTemperature,
   shouldUseColor,
   stripAnsi,
-} from "../src/colors.ts";
+} from "../../src/utils/colors.ts";
 
 const ENV_KEYS = ["NO_COLOR", "FORCE_COLOR", "TERM"] as const;
 

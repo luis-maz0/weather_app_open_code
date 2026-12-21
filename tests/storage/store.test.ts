@@ -2,8 +2,8 @@ import { expect, test } from "bun:test";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { emptyStore, loadStore, normalizeStore, saveStore } from "../src/store.ts";
-import type { City } from "../src/types.ts";
+import { emptyStore, loadStore, normalizeStore, saveStore } from "../../src/storage/store.ts";
+import type { City } from "../../src/types/index.ts";
 
 const ottawa: City = {
   id: "ottawa",

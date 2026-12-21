@@ -1,8 +1,8 @@
 import { expect, test } from "bun:test";
-import { renderMenu } from "../src/cli.ts";
-import { paintMenu, stripAnsi } from "../src/colors.ts";
-import { emptyStore } from "../src/store.ts";
-import type { City } from "../src/types.ts";
+import { renderMenu } from "../../src/presentation/menu.ts";
+import { paintMenu, stripAnsi } from "../../src/utils/colors.ts";
+import { emptyStore } from "../../src/storage/store.ts";
+import type { City } from "../../src/types/index.ts";
 
 const ottawa: City = {
   id: "ottawa",
